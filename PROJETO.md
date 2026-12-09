@@ -16,6 +16,12 @@ A Salva-Notas é um negócio de uma pessoa só (MEI) que produz e corrige trabal
 - **Horas complementares** são aceitas.
 - **Serviço que NÃO é mais aceito:** estágio (documentação e relatórios). Quem pedir recebe uma resposta educada oferecendo TCC, artigo, correção, Pré-Banca ou horas complementares.
 
+## Endereços do sistema (já no ar)
+
+- Painel: https://salva-notas-sistema.vercel.app (publicado pela Vercel, atualiza sozinho a cada mudança no GitHub, pasta `painel`)
+- Banco: projeto Supabase `brlfxnjinenlrvotrzgb` (migrações em `supabase/migrations`)
+- Login do painel: suportesalvanotas@gmail.com (único usuário com acesso)
+
 ## 2. Objetivo do sistema
 
 Substituir o app atual (um painel simples, com dados exportados na pasta `dados/`) por um sistema completo, no qual tudo se atualiza sozinho:
