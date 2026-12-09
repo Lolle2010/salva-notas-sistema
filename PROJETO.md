@@ -208,7 +208,8 @@ Feito com o **Claude Agent SDK** (TypeScript), num serviço que recebe os webhoo
 - **Desconto no Pix:** no máximo 10%.
 - **Cliente que insiste depois que a regra foi dada:** não negociar mais.
 - **Correções gratuitas** sempre que a faculdade ou o orientador pedir, sem limite de quantidade (exceto slides do Pré-Banca).
-- **Horas complementares:** aceitas. Enquanto a tabela de preço não estiver cadastrada em Configurações, o agente escala o orçamento para a Carolle.
+- **Horas complementares (atividades complementares):** aceitas. Até 100h R$ 90; de 101h a 200h R$ 160; de 201h a 300h R$ 220; de 301h a 400h R$ 260. Acima de 400h ou outro tipo de atividade: pedir o manual da faculdade e escalar para a Carolle. Entrega em 8 dias úteis. Pix ou crédito em até 6x. Orçamento usando o modelo de mensagem cadastrado.
+- **Meta de faturamento:** dezembro de 2026 = R$ 10.000.
 - **Estágio:** não aceito. Resposta padrão: "Oi! No momento não estamos mais fazendo estágio, mas se precisar de ajuda com TCC, artigo, apresentação ou horas complementares, é com a gente."
 
 ## 8. Melhorias novas (processos que a Carolle ainda não faz)

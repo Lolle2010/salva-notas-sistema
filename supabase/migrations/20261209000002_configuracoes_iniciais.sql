@@ -18,8 +18,8 @@ insert into public.configuracoes (chave, valor, descricao) values
    'Banco onde o Pix cai.'),
   ('arredondamento', '{"modo": "para_baixo", "exemplos": ["188 vira 180", "1.012 vira 990"]}',
    'Valores sempre redondos, arredondando para baixo.'),
-  ('meta_mensal', '{"valor": 0}',
-   'Meta de faturamento do mês, em reais.'),
+  ('meta_mensal', '{"2026-12": 10000}',
+   'Meta de faturamento de cada mês (ano-mês), em reais.'),
   ('horario_silencio_agente', '{"inicio": "23:00", "fim": "07:00"}',
    'Horário em que o agente não envia mensagens.'),
   ('nivel_autonomia_agente', '1',
@@ -31,6 +31,6 @@ insert into public.configuracoes (chave, valor, descricao) values
 on conflict (chave) do nothing;
 
 insert into public.configuracoes (chave, valor, descricao) values
-  ('preco_horas_complementares', 'null',
-   'Tabela de preço das horas complementares. Enquanto estiver vazia, o agente pergunta para a Carolle.')
+  ('preco_horas_complementares', '{"faixas": [{"ate_horas": 100, "valor": 90}, {"de_horas": 101, "ate_horas": 200, "valor": 160}, {"de_horas": 201, "ate_horas": 300, "valor": 220}, {"de_horas": 301, "ate_horas": 400, "valor": 260}], "acima_de_400_horas": "perguntar_carolle", "prazo_dias_uteis": 8, "credito_parcelas_max": 6, "outro_tipo_de_atividade": "pedir o manual da faculdade e passar para a Carolle"}',
+   'Atividades complementares: preço por faixa de horas, entrega em 8 dias úteis, crédito em até 6x.')
 on conflict (chave) do nothing;
