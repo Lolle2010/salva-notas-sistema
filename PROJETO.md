@@ -43,7 +43,8 @@ Use esta pilha, a menos que a Carolle peça outra coisa:
 - Todas as chaves e senhas ficam em variáveis de ambiente (`.env`), **nunca** no código e nunca no Git. Crie `.env.example` sem valores.
 - O painel exige login. Só a Carolle tem acesso (Supabase Auth, e-mail + senha, ou link mágico). Ative Row Level Security em todas as tabelas.
 - Os dados de clientes são pessoais (nome, telefone, curso). Siga a LGPD: nada público, buckets privados, links de arquivo assinados e com validade curta.
-- O sistema **nunca** guarda CPF, RG, logins de portal, senhas nem número de cartão de cliente. Se o agente receber login de portal da faculdade, ele avisa a Carolle e não salva.
+- **CPF é guardado**, porque é imprescindível para autenticar os certificados de horas complementares. Ele fica numa tabela separada e protegida (`clientes_cpf`), aparece mascarado no painel (ex.: `***.***.***-12`) com um botão para a Carolle ver o número completo, e o agente nunca repete o CPF em mensagens nem o coloca em notas, rascunhos ou relatórios.
+- O sistema **nunca** guarda RG, logins de portal, senhas nem número de cartão de cliente. Se o agente receber login de portal da faculdade, ele avisa a Carolle e não salva.
 - Backup diário do banco (o Supabase faz, confirme se está ligado).
 - O agente nunca envia e-mail. Se algum dia houver e-mail, ele só cria rascunho.
 
@@ -57,6 +58,10 @@ Crie as tabelas abaixo no Supabase (com migrações versionadas). Nomes em portu
 - `origem` (tiktok, instagram, threads, indicacao, muse, base_antiga, outro)
 - `ja_foi_cliente` (bool), `observacoes_gerais` (texto livre)
 - `criado_em`, `atualizado_em`
+
+### clientes_cpf (separada e protegida)
+- `cliente_id` (um CPF por cliente), `cpf` (só os 11 números, validado), `criado_em`, `atualizado_em`
+- O agente salva o CPF com a ferramenta `registrar_cpf` quando o cliente envia.
 
 ### trabalhos (um cliente pode ter vários)
 - `id`, `cliente_id`
@@ -162,7 +167,7 @@ Feito com o **Claude Agent SDK** (TypeScript), num serviço que recebe os webhoo
 2. O agente lê a **conversa inteira** do cliente e a ficha antes de decidir qualquer coisa. Nunca responde olhando só a última mensagem.
 3. Ele usa ferramentas (tools) do próprio sistema, nunca SQL solto:
    - `buscar_cliente`, `criar_cliente` (só depois do pagamento), `atualizar_trabalho`
-   - `adicionar_nota`, `registrar_pagamento`, `agendar_entrega`
+   - `adicionar_nota`, `registrar_pagamento`, `agendar_entrega`, `registrar_cpf`
    - `criar_rascunho` (resposta sugerida), `enviar_mensagem` (só quando permitido, ver abaixo)
    - `enviar_arquivo` (só arquivos aprovados ou agendados)
    - `escalar_para_carolle` (cria pendência "Somente Carolle" e avisa ela)
