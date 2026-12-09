@@ -18,16 +18,19 @@ insert into public.configuracoes (chave, valor, descricao) values
    'Banco onde o Pix cai.'),
   ('arredondamento', '{"modo": "para_baixo", "exemplos": ["188 vira 180", "1.012 vira 990"]}',
    'Valores sempre redondos, arredondando para baixo.'),
-  ('capacidade_diaria', '8',
-   'Entregas por dia. Número interno, nunca mostrar ao cliente.'),
   ('meta_mensal', '{"valor": 0}',
    'Meta de faturamento do mês, em reais.'),
   ('horario_silencio_agente', '{"inicio": "23:00", "fim": "07:00"}',
    'Horário em que o agente não envia mensagens.'),
   ('nivel_autonomia_agente', '1',
    'Nível 1: só rascunhos. Nível 2: envia o simples. Nível 3: também entrega e cobra.'),
-  ('servicos_nao_aceitos', '{"servicos": ["estagio", "horas_complementares"], "resposta": "Oi! No momento não estamos mais fazendo estágio e horas complementares, mas se precisar de ajuda com TCC, artigo ou apresentação, é com a gente."}',
+  ('servicos_nao_aceitos', '{"servicos": ["estagio"], "resposta": "Oi! No momento não estamos mais fazendo estágio, mas se precisar de ajuda com TCC, artigo, apresentação ou horas complementares, é com a gente."}',
    'Serviços recusados e a resposta padrão.'),
   ('recursos_ligados', '{"briefing": false, "cobranca_automatica": false, "recuperacao_orcamentos": false, "pos_venda": false, "indicacao": false, "prova_social": false, "pix_automatico": false, "agenda_inteligente": false, "parecer_do_dia": false, "reativacao_base": false}',
    'Melhorias novas que podem ser ligadas e desligadas.')
+on conflict (chave) do nothing;
+
+insert into public.configuracoes (chave, valor, descricao) values
+  ('preco_horas_complementares', 'null',
+   'Tabela de preço das horas complementares. Enquanto estiver vazia, o agente pergunta para a Carolle.')
 on conflict (chave) do nothing;

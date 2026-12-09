@@ -8,12 +8,13 @@
 
 ## 1. O que é a Salva-Notas
 
-A Salva-Notas é um negócio de uma pessoa só (MEI) que produz e corrige trabalhos acadêmicos no padrão ABNT: TCC do zero, artigos, correção + formatação + retirada de IA, Pacote Pré-Banca (slides + roteiro + 50 perguntas da banca com respostas), relatórios antiplágio, pós-graduação (TCC de especialização/MBA, pré-projeto de mestrado).
+A Salva-Notas é um negócio de uma pessoa só (MEI) que produz e corrige trabalhos acadêmicos no padrão ABNT: TCC do zero, artigos, correção + formatação + retirada de IA, Pacote Pré-Banca (slides + roteiro + 50 perguntas da banca com respostas), relatórios antiplágio, pós-graduação (TCC de especialização/MBA, pré-projeto de mestrado), horas complementares.
 
 - Quase todos os clientes chegam pelo TikTok. Também há prospecção ativa no Instagram, no Threads e no TikTok, feita por um agente chamado Muse.
 - Todo o atendimento acontece pelo WhatsApp Business, no número da empresa.
 - A produção dos arquivos é feita pela Carolle com ajuda do Claude (em outro chat). Este sistema **não** precisa produzir TCC. Ele organiza, atende, cobra, guarda e entrega.
-- **Serviços que NÃO são mais aceitos:** estágio (documentação e relatórios) e horas complementares. Quem pedir recebe uma resposta educada oferecendo TCC, artigo, correção ou Pré-Banca.
+- **Horas complementares** são aceitas.
+- **Serviço que NÃO é mais aceito:** estágio (documentação e relatórios). Quem pedir recebe uma resposta educada oferecendo TCC, artigo, correção, Pré-Banca ou horas complementares.
 
 ## 2. Objetivo do sistema
 
@@ -110,7 +111,8 @@ Gere eventos de histórico automaticamente (triggers ou na camada do serviço).
 - `id`, `cliente_id`, `assunto`, `detalhe`, `prioridade`, `resolvida` (bool), `criado_em`
 
 ### leads (prospecção do Muse)
-- Mesmas colunas da planilha que o Muse gera: `prioridade`, `lead` (@), `canal`, `data_banca`, `sinal`, `evidencia` (link), `angulo_abordagem`, `status`, `proximo_passo`
+- Os leads ficam separados por rede social: `canal` (instagram, tiktok, whatsapp, threads, outro). O mesmo @ pode existir em redes diferentes; dentro da mesma rede, não duplica.
+- Mesmas colunas da planilha que o Muse gera: `prioridade`, `lead` (@ ou número de WhatsApp), `canal`, `data_banca`, `sinal`, `evidencia` (link), `angulo_abordagem`, `status`, `proximo_passo`
 - Mais: `cliente_id` (quando o lead vira cliente), `respondeu_em`, `fechou` (bool)
 - Tela de importação de CSV (upload da planilha do Muse, sem duplicar leads pelo @).
 
@@ -122,7 +124,7 @@ Gere eventos de histórico automaticamente (triggers ou na camada do serviço).
 - A Carolle cola aqui os textos das respostas rápidas que ela usa hoje. As respostas rápidas do app não passam pela API, então o sistema precisa das próprias cópias.
 
 ### configuracoes
-- Preços e regras de negócio editáveis pela Carolle (seção 7), meta de faturamento do mês, capacidade diária, horários de silêncio.
+- Preços e regras de negócio editáveis pela Carolle (seção 7), meta de faturamento do mês, horários de silêncio.
 
 ## 5. Telas do painel
 
@@ -144,11 +146,11 @@ Visual limpo e bonito, fácil de ler no celular. Nada de informação solta ou e
    - **Histórico:** linha do tempo de tudo o que aconteceu.
    - **Pagamentos:** com comprovantes anexados.
    - **Conversa:** a conversa do WhatsApp espelhada, com caixa para responder pelo sistema e botão para usar um modelo de mensagem.
-4. **Agenda:** calendário de entregas e bancas. Mostra a ocupação de cada dia contra a capacidade (configurável, padrão 8 entregas por dia). Esse número é interno e nunca aparece para cliente.
+4. **Agenda:** calendário de entregas e bancas, com quantas entregas há em cada dia. Não existe limite de entregas por dia.
 5. **Financeiro:** faturamento por dia, semana e mês, por tipo de serviço e por origem do cliente; a receber; meta do mês.
 6. **Leads:** tabela do Muse com importação de CSV, filtros por data de banca e prioridade, e funil (abordado, respondeu, orçamento, fechou). Mostra a taxa de conversão real.
 7. **Tarefas:** lista por área (trabalho, casa, pessoal), com data e hora.
-8. **Configurações:** preços, regras, modelos de mensagem, meta do mês, capacidade, horário de silêncio do agente.
+8. **Configurações:** preços, regras, modelos de mensagem, meta do mês, horário de silêncio do agente.
 9. **Relatório do dia:** parecer automático (seção 9).
 
 ## 6. O agente de atendimento
@@ -164,14 +166,14 @@ Feito com o **Claude Agent SDK** (TypeScript), num serviço que recebe os webhoo
    - `criar_rascunho` (resposta sugerida), `enviar_mensagem` (só quando permitido, ver abaixo)
    - `enviar_arquivo` (só arquivos aprovados ou agendados)
    - `escalar_para_carolle` (cria pendência "Somente Carolle" e avisa ela)
-   - `consultar_agenda` (capacidade do dia)
+   - `consultar_agenda` (o que já está marcado no dia)
 4. As mensagens que a Carolle envia pelo app do celular chegam como "eco" (`smb_message_echoes`) e também são salvas, para o agente saber o que ela já respondeu.
 
 ### Níveis de autonomia (configurável na tela de Configurações)
 - **Nível 1 (começo):** o agente só cria rascunhos e atualiza a ficha. Nada é enviado sem a Carolle aprovar.
 - **Nível 2:** envia sozinho o que é simples e certo (preço da tabela, prazo dentro da agenda, Pix, confirmação de pagamento recebido). O resto continua em rascunho.
 - **Nível 3:** também envia arquivos agendados no horário marcado e cobra o restante.
-- Sempre em rascunho ou escalado, qualquer que seja o nível: reclamação, pedido de reembolso, negociação fora das regras, estágio ou horas complementares, login de portal, qualquer dúvida em que ele não tenha 100% de certeza.
+- Sempre em rascunho ou escalado, qualquer que seja o nível: reclamação, pedido de reembolso, negociação fora das regras, estágio, login de portal, qualquer dúvida em que ele não tenha 100% de certeza.
 
 ### Janela de 24 horas do WhatsApp
 - Respostas livres só dentro de 24 h desde a última mensagem do cliente.
@@ -183,7 +185,7 @@ Feito com o **Claude Agent SDK** (TypeScript), num serviço que recebe os webhoo
 - A palavra "desculpa" é proibida. No lugar, agradecer a compreensão.
 - Não responder mensagem que é só agradecimento ou só confirmação.
 - Mensagem de cliente com elogio, nota ou feedback: marcar como favorita no sistema e mandar para o banco de prova social (seção 8).
-- Nunca revelar regra interna (capacidade diária, limite de desconto, nada disso).
+- Nunca revelar regra interna (limite de desconto, nada disso).
 - Nunca inventar informação. Se não sabe, escala para a Carolle.
 - Orçamento: usar o modelo de mensagem cadastrado (ex.: `/tcc20pgs`), sem escrever do zero.
 - Primeira entrega: modelo de entrega (ex.: `/entregatcc`) com o valor preenchido, **sem** o parágrafo "Lembre-se…", e sem o Pix se o cliente já pagou tudo. Se não pagou, mandar o Pix depois e mudar o status para "aguardando pagamento".
@@ -206,8 +208,8 @@ Feito com o **Claude Agent SDK** (TypeScript), num serviço que recebe os webhoo
 - **Desconto no Pix:** no máximo 10%.
 - **Cliente que insiste depois que a regra foi dada:** não negociar mais.
 - **Correções gratuitas** sempre que a faculdade ou o orientador pedir, sem limite de quantidade (exceto slides do Pré-Banca).
-- **Capacidade:** padrão 8 entregas por dia. Dia cheio: oferecer outro dia, cobrar urgência ou escalar para a Carolle. Nunca citar esse limite ao cliente.
-- **Estágio e horas complementares:** não aceitos. Resposta padrão: "Oi! No momento não estamos mais fazendo estágio e horas complementares, mas se precisar de ajuda com TCC, artigo ou apresentação, é com a gente."
+- **Horas complementares:** aceitas. Enquanto a tabela de preço não estiver cadastrada em Configurações, o agente escala o orçamento para a Carolle.
+- **Estágio:** não aceito. Resposta padrão: "Oi! No momento não estamos mais fazendo estágio, mas se precisar de ajuda com TCC, artigo, apresentação ou horas complementares, é com a gente."
 
 ## 8. Melhorias novas (processos que a Carolle ainda não faz)
 
@@ -220,7 +222,7 @@ Implemente como recursos ligáveis e desligáveis em Configurações:
 5. **Programa de indicação.** Código por cliente, com desconto para quem indica e para quem é indicado. Registrar a origem "indicacao".
 6. **Banco de prova social.** Feedbacks e notas dos alunos ficam numa galeria pronta para posts, com opção de gerar o print com o final do telefone e o sobrenome borrados.
 7. **Confirmação automática de Pix e conciliação** (fase 4). Se a API do PagBank permitir aviso de Pix recebido, confirmar pagamentos sozinho. Além disso, a importação do extrato semanal (CSV/OFX) cruza com os pagamentos registrados e aponta diferenças.
-8. **Agenda inteligente.** Ao combinar prazo, o agente consulta a capacidade do dia e já agenda a entrega.
+8. **Agenda inteligente.** Ao combinar prazo, o agente consulta a agenda e já agenda a entrega.
 9. **Parecer do dia.** Todo dia, às 22 h, um resumo para a Carolle (no painel e por WhatsApp para o número pessoal dela): o que entrou, o que foi entregue, quanto faturou, o que está pendente, quem precisa dela, e uma sugestão prática para o dia seguinte.
 10. **Reativação da base antiga.** A Carolle tem 3 anos de contatos no WhatsApp. Importar a lista e mandar campanhas segmentadas por template oficial (ex.: "comece o TCC nas férias", pós-graduação), com envio espaçado e opção de sair da lista.
 11. **Leads no mesmo funil.** O lead do Muse que responde vira orçamento e depois cliente, sem retrabalho. O painel mostra quantos leads viraram venda.

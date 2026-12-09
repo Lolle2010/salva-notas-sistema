@@ -255,8 +255,8 @@ create table public.pendencias_carolle (
 create table public.leads (
   id               uuid primary key default gen_random_uuid(),
   prioridade       text,
-  lead             text not null unique, -- o @ do perfil, sem duplicar
-  canal            text,
+  lead             text not null, -- o @ do perfil ou o número de WhatsApp
+  canal            text not null check (canal in ('instagram','tiktok','whatsapp','threads','outro')),
   data_banca       text, -- vem da planilha como texto livre
   sinal            text,
   evidencia        text,
@@ -267,8 +267,10 @@ create table public.leads (
   respondeu_em     timestamptz,
   fechou           boolean not null default false,
   criado_em        timestamptz not null default now(),
-  atualizado_em    timestamptz not null default now()
+  atualizado_em    timestamptz not null default now(),
+  unique (canal, lead) -- não duplica o mesmo lead dentro da mesma rede
 );
+create index leads_canal_idx on public.leads (canal, status);
 create trigger leads_atualizado before update on public.leads
   for each row execute function public.tocar_atualizado_em();
 
