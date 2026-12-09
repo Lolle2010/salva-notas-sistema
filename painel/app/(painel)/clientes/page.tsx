@@ -67,16 +67,16 @@ export default async function Clientes({ searchParams }: { searchParams: Params 
       </div>
 
       {ver === "quadro" ? (
-        <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-4 md:mx-0 md:px-0">
-          {ORDEM_QUADRO.filter((s) => !status || s === status).map((s) => {
+        <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-4 md:mx-0 md:px-0">
+          {ORDEM_QUADRO.filter((s) => (!status || s === status) && lista.some((t) => t.status === s)).map((s) => {
             const col = lista.filter((t) => t.status === s);
             return (
-              <div key={s} className="w-72 shrink-0 rounded-2xl bg-stone-100 p-2">
+              <div key={s} className="w-[80vw] max-w-72 shrink-0 snap-start rounded-2xl bg-stone-100 p-2">
                 <div className="flex items-center justify-between px-2 py-1.5">
                   <SeloStatus status={s} />
                   <span className="text-sm text-stone-500">{col.length}</span>
                 </div>
-                <div className="max-h-[70vh] space-y-2 overflow-y-auto">
+                <div className="space-y-2">
                   {col.slice(0, 60).map((t) => (
                     <Link key={t.id} href={`/clientes/${t.cliente_id}`} className="block rounded-xl bg-white p-3 shadow-sm">
                       <p className="font-medium">{t.cliente_nome}</p>

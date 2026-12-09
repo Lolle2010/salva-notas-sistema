@@ -54,7 +54,7 @@ export default async function Financeiro({ searchParams }: { searchParams: Promi
       <Titulo>Financeiro</Titulo>
       <div className="mb-4 flex items-center gap-2">
         <Link href={`/financeiro?mes=${ant}`} className="botao-claro px-3 py-1.5">‹</Link>
-        <span className="text-lg font-semibold capitalize">{nomeMes}</span>
+        <span className="text-lg font-semibold">{nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1)}</span>
         <Link href={`/financeiro?mes=${prox}`} className="botao-claro px-3 py-1.5">›</Link>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

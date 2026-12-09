@@ -52,7 +52,7 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<{
       <div className="cartao">
         <div className="mb-3 flex items-center justify-between">
           <Link href={`/agenda?mes=${ant}`} className="botao-claro px-3 py-1.5">‹</Link>
-          <h2 className="text-lg font-semibold capitalize">{MESES[m - 1]} de {ano}</h2>
+          <h2 className="text-lg font-semibold">{MESES[m - 1].charAt(0).toUpperCase() + MESES[m - 1].slice(1)} de {ano}</h2>
           <Link href={`/agenda?mes=${prox}`} className="botao-claro px-3 py-1.5">›</Link>
         </div>
         <div className="grid grid-cols-7 gap-1 text-center text-xs text-stone-500">
