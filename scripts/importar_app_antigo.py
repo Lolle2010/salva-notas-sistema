@@ -164,6 +164,7 @@ def tipo_de(texto):
         return "horas_complementares"
     if "estágio" in t:
         return "estagio"
+    t = re.sub(r"revisão (bibliográfica|de escopo|de literatura)", "", t)  # tipos de TCC, não de correção
     if re.search(r"correç|formataç|revis|ajuste|retirada de ia|configuração abnt|organização do sumário", t):
         return "correcao_formatacao_ia"
     if "antiplágio" in t:
